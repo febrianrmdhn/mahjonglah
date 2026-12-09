@@ -78,3 +78,14 @@ export function nameOf(tile: Tile): string {
 export function sortHand(hand: readonly Tile[]): Tile[] {
   return [...hand].sort((a, b) => tileIndex(a) - tileIndex(b));
 }
+
+/**
+ * Urutkan tangan untuk ditampilkan tanpa kehilangan indeks aslinya.
+ * UI memakai ini supaya tile yang diketuk benar-benar tile yang dibuang,
+ * karena posisi di state tidak selalu urut.
+ */
+export function urutTetapIndeks(hand: readonly Tile[]): { tile: Tile; indeks: number }[] {
+  return hand
+    .map((tile, indeks) => ({ tile, indeks }))
+    .sort((a, b) => tileIndex(a.tile) - tileIndex(b.tile) || a.indeks - b.indeks);
+}

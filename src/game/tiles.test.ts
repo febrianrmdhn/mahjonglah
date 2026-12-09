@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   countTiles,
+  urutTetapIndeks,
   createDeck,
   indexToTile,
   JUMLAH_JENIS,
@@ -67,5 +68,38 @@ describe("nameOf", () => {
     expect(nameOf({ suit: "man", rank: 5 })).toBe("5 Man");
     expect(nameOf({ suit: "wind", rank: 1 })).toBe("Angin East");
     expect(nameOf({ suit: "dragon", rank: 3 })).toBe("Naga White");
+  });
+});
+
+describe("urutTetapIndeks", () => {
+  it("mengurutkan tampilan tanpa kehilangan indeks asli", () => {
+    const hand = [
+      { suit: "man" as const, rank: 5 },
+      { suit: "man" as const, rank: 1 },
+      { suit: "man" as const, rank: 3 },
+    ];
+    const hasil = urutTetapIndeks(hand);
+    expect(hasil.map((h) => h.tile.rank)).toEqual([1, 3, 5]);
+    expect(hasil.map((h) => h.indeks)).toEqual([1, 2, 0]);
+  });
+
+  it("tidak mengubah tangan asli", () => {
+    const hand = [
+      { suit: "pin" as const, rank: 9 },
+      { suit: "pin" as const, rank: 2 },
+    ];
+    const salinan = [...hand];
+    urutTetapIndeks(hand);
+    expect(hand).toEqual(salinan);
+  });
+
+  it("setiap indeks unik walau tile kembar", () => {
+    const hand = [
+      { suit: "sou" as const, rank: 4 },
+      { suit: "sou" as const, rank: 4 },
+      { suit: "sou" as const, rank: 4 },
+    ];
+    const indeks = urutTetapIndeks(hand).map((h) => h.indeks);
+    expect(new Set(indeks).size).toBe(3);
   });
 });

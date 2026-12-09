@@ -30,10 +30,10 @@ Single project: `src/`, dengan `src/game/` untuk logika murni dan `src/ui/` untu
 
 **Purpose**: Menyiapkan proyek kosong sampai bisa menjalankan test.
 
-- [ ] T001 Scaffold proyek Vite + React + TypeScript di `~/projects/mahjong/`, menghasilkan `package.json`, `vite.config.ts`, `tsconfig.json`
-- [ ] T002 [P] Tambahkan Vitest dan skrip `test`, `test:watch`, `lint` di `./package.json` (root repo)
-- [ ] T003 [P] Buat struktur folder `src/game/`, `src/ui/`, `src/assets/tiles/`
-- [ ] T004 [P] Verifikasi lisensi aset tile dari `FluffyStuff/riichi-mahjong-tiles` dan tulis hasilnya di `docs/ASSETS.md` sebelum aset disalin
+- [x] T001 Scaffold proyek Vite + React + TypeScript di `~/projects/mahjong/`, menghasilkan `package.json`, `vite.config.ts`, `tsconfig.json`
+- [x] T002 [P] Tambahkan Vitest dan skrip `test`, `test:watch`, `lint` di `./package.json` (root repo)
+- [x] T003 [P] Buat struktur folder `src/game/`, `src/ui/`, `src/assets/tiles/`
+- [x] T004 [P] Verifikasi lisensi aset tile dari `FluffyStuff/riichi-mahjong-tiles` dan tulis hasilnya di `docs/ASSETS.md` sebelum aset disalin
 
 ---
 
@@ -43,13 +43,13 @@ Single project: `src/`, dengan `src/game/` untuk logika murni dan `src/ui/` untu
 
 **⚠️ CRITICAL**: Tidak ada pekerjaan user story sebelum fase ini selesai.
 
-- [ ] T005 Implementasi tipe tile dan deck di `src/game/tiles.ts` (`data-model.md` Tile.suit, Tile.rank; 34 jenis × 4 = 136)
-- [ ] T006 [P] Test deck di `src/game/tiles.test.ts`: 136 tile, tiap jenis tepat 4, indeks bolak-balik konsisten, kocok tidak mengubah isi
-- [ ] T007 Implementasi deteksi menang di `src/game/win.ts` (4 set + pasang, tujuh pasang, tiga belas yatim)
-- [ ] T008 [P] Test menang di `src/game/win.test.ts`, termasuk kasus negatif: tanpa pasang, seri melintasi batas suit, lebih dari 4 tile sejenis
-- [ ] T009 Implementasi state ronde di `src/game/state.ts` (`data-model.md` Round.phase, Round.activeSeat, Round.result) sesuai `contracts/actions.md`
-- [ ] T010 [P] Test transisi di `src/game/state.test.ts`: draw hanya pada fase draw, discard hanya bila tile dipegang, declareWin hanya bila sah, konservasi 136 tile
-- [ ] T011 [P] Test penjaga lapisan di `src/game/layering.test.ts`: tidak ada file di `src/game/` yang mengimpor React, `src/ui/`, atau DOM (konstitusi prinsip I)
+- [x] T005 Implementasi tipe tile dan deck di `src/game/tiles.ts` (`data-model.md` Tile.suit, Tile.rank; 34 jenis × 4 = 136)
+- [x] T006 [P] Test deck di `src/game/tiles.test.ts`: 136 tile, tiap jenis tepat 4, indeks bolak-balik konsisten, kocok tidak mengubah isi
+- [x] T007 Implementasi deteksi menang di `src/game/win.ts` (4 set + pasang, tujuh pasang, tiga belas yatim)
+- [x] T008 [P] Test menang di `src/game/win.test.ts`, termasuk kasus negatif: tanpa pasang, seri melintasi batas suit, lebih dari 4 tile sejenis
+- [x] T009 Implementasi state ronde di `src/game/state.ts` (`data-model.md` Round.phase, Round.activeSeat, Round.result) sesuai `contracts/actions.md`
+- [x] T010 [P] Test transisi di `src/game/state.test.ts`: draw hanya pada fase draw, discard hanya bila tile dipegang, declareWin hanya bila sah, konservasi 136 tile
+- [x] T011 [P] Test penjaga lapisan di `src/game/layering.test.ts`: tidak ada file di `src/game/` yang mengimpor React, `src/ui/`, atau DOM (konstitusi prinsip I)
 
 **Checkpoint**: Aturan inti hijau dan lapisan terkunci. User story boleh mulai.
 
@@ -64,15 +64,15 @@ dengan pemain menang, bot menang, atau dinding habis.
 
 ### Implementation
 
-- [ ] T012 [US1] Implementasi bot di `src/game/bots.ts`: heuristik buang tile paling terisolasi, `rng` dioper sebagai parameter
-- [ ] T013 [P] [US1] Test bot di `src/game/bots.test.ts`: hanya membuang tile yang dipegang, hasil deterministik dengan `rng` tetap
-- [ ] T014 [US1] Rakit `useReducer` dan alur giliran di `src/ui/App.tsx`, memanggil `applyAction` dari `src/game/state.ts`
-- [ ] T015 [P] [US1] Komponen papan di `src/ui/Papan.tsx`: tampilkan `wall` tersisa, `lastDiscard`, dan `activeSeat` (`data-model.md` Round.wall, Round.lastDiscard, Round.activeSeat)
-- [ ] T016 [P] [US1] Komponen tile di `src/ui/Tile.tsx` merender aset dari `src/assets/tiles/`
-- [ ] T017 [P] [US1] Komponen tangan di `src/ui/TanganPemain.tsx`: tangan pemain menghadap atas, tangan lawan tertutup dengan jumlah tile saja (FR-011, FR-019)
-- [ ] T018 [US1] Komponen aksi di `src/ui/BarAksi.tsx`: tombol Tarik, Buang, Menang, dengan penolakan aksi ditampilkan sebagai pesan dari `contracts/actions.md`
-- [ ] T019 [US1] Layar hasil ronde dan tombol ronde baru di `src/ui/HasilRonde.tsx` (FR-009, FR-018)
-- [ ] T020 [US1] Jalankan validasi V1 dan V2 dari `specs/001-mahjong-hk-mvp/quickstart.md`, catat hasil di `specs/001-mahjong-hk-mvp/validation.md`
+- [x] T012 [US1] Implementasi bot di `src/game/bots.ts`: heuristik buang tile paling terisolasi, `rng` dioper sebagai parameter
+- [x] T013 [P] [US1] Test bot di `src/game/bots.test.ts`: hanya membuang tile yang dipegang, hasil deterministik dengan `rng` tetap
+- [x] T014 [US1] Rakit `useReducer` dan alur giliran di `src/ui/App.tsx`, memanggil `applyAction` dari `src/game/state.ts`
+- [x] T015 [P] [US1] Komponen papan di `src/ui/Papan.tsx`: tampilkan `wall` tersisa, `lastDiscard`, dan `activeSeat` (`data-model.md` Round.wall, Round.lastDiscard, Round.activeSeat)
+- [x] T016 [P] [US1] Komponen tile di `src/ui/Tile.tsx` merender aset dari `src/assets/tiles/`
+- [x] T017 [P] [US1] Komponen tangan di `src/ui/TanganPemain.tsx`: tangan pemain menghadap atas, tangan lawan tertutup dengan jumlah tile saja (FR-011, FR-019)
+- [x] T018 [US1] Komponen aksi di `src/ui/BarAksi.tsx`: tombol Tarik, Buang, Menang, dengan penolakan aksi ditampilkan sebagai pesan dari `contracts/actions.md`
+- [x] T019 [US1] Layar hasil ronde dan tombol ronde baru di `src/ui/HasilRonde.tsx` (FR-009, FR-018)
+- [x] T020 [US1] Jalankan validasi V1 dan V2 dari `specs/001-mahjong-hk-mvp/quickstart.md`, catat hasil di `specs/001-mahjong-hk-mvp/validation.md`
 
 **Checkpoint**: MVP bisa dimainkan dan diuji sendiri.
 
